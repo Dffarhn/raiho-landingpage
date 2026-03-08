@@ -31,6 +31,33 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 
 ## Deploy on Vercel
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+This project is ready to deploy on [Vercel](https://vercel.com).
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Option 1: Deploy via Git (recommended)
+
+1. Push this project to a Git repository (GitHub, GitLab, or Bitbucket).
+2. Go to [vercel.com/new](https://vercel.com/new).
+3. Import your repository. Vercel will detect Next.js automatically.
+4. Set **Root Directory** to `raiho-landingpage` if this repo contains multiple projects.
+5. Click **Deploy**. Every push to your main branch will trigger a new deployment.
+
+### Option 2: Deploy with Vercel CLI
+
+1. Install the CLI: `npm i -g vercel`
+2. From the project root, run:
+   ```bash
+   cd raiho-landingpage
+   vercel
+   ```
+3. Follow the prompts (link to existing project or create new one).
+4. To deploy to production: `vercel --prod`
+
+### Environment variables
+
+If you add `.env` or `.env.local` for API keys or config, add the same variables in your Vercel project: **Project → Settings → Environment Variables**.
+
+### Build settings (auto-detected)
+
+- **Framework preset:** Next.js
+- **Build command:** `npm run build`
+- **Output:** handled by Next.js (no custom output dir needed)
