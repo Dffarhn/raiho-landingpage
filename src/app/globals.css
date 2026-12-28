@@ -1,70 +1,160 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
+/* Arah: pita kertas putih di atas biru logo Raiho. Satu aksen (kobalt);
+   kuning hanya untuk stabilo, sama seperti di aplikasinya.
+   Kaidah desain: unslop oleh Damir Sokolovsky (@heydamir), CC BY 4.0. */
 :root {
-  --background: #fafafa;
-  --foreground: #0f172a;
-  --muted: #475569;
-  --muted-foreground: #64748b;
-  --cta: #2563eb;
-  --cta-foreground: #ffffff;
-  --border: #e2e8f0;
+  --page: #f4f7fd;
   --card: #ffffff;
-  --card-border: #e2e8f0;
+  --raised: #e6edfb;
+  --text: #111a36;
+  --secondary: #465272;
+  --muted: #626d8b;
+  --line: rgb(17 26 54 / 0.1);
+  --field: #1f4fe0;
+  --field-soft: #d5e2ff;
+  --accent: #1f4fe0;
+  --night: #101c4a;
+  --marker: #ffd84d;
+}
+html.dark {
+  --page: #0b0d14;
+  --card: #11141c;
+  --raised: #1a1e28;
+  --text: #eef0f5;
+  --secondary: #a9b0c1;
+  --muted: #858fa6;
+  --line: rgb(238 240 245 / 0.1);
+  --field: #1a41bd;
+  --field-soft: #182446;
+  --accent: #93b2ff;
+  --night: #0f1838;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-cta: var(--cta);
-  --color-cta-foreground: var(--cta-foreground);
-  --color-border: var(--border);
+  --color-page: var(--page);
   --color-card: var(--card);
-  --color-card-border: var(--card-border);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-  --outline-color: var(--cta);
+  --color-raised: var(--raised);
+  --color-text: var(--text);
+  --color-secondary: var(--secondary);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-field: var(--field);
+  --color-field-soft: var(--field-soft);
+  --color-accent: var(--accent);
+  --color-night: var(--night);
+  --color-marker: var(--marker);
+  --font-sans: var(--font-figtree), system-ui, sans-serif;
+  --font-display: var(--font-familjen), var(--font-figtree), sans-serif;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Tema gelap: dikontrol oleh class .dark di <html> (toggle), default terang */
-html.dark {
-  --background: #0f172a;
-  --foreground: #f1f5f9;
-  --muted: #94a3b8;
-  --muted-foreground: #94a3b8;
-  --cta: #3b82f6;
-  --cta-foreground: #ffffff;
-  --border: #334155;
-  --card: #1e293b;
-  --card-border: #334155;
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
 }
-
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  background: var(--page);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  text-wrap: balance;
+}
+p {
+  text-wrap: pretty;
+}
+:focus-visible {
+  outline: 2px solid var(--focus, var(--accent));
+  outline-offset: 3px;
 }
 
-/* Focus visible for accessibility */
-a:focus-visible,
-button:focus-visible {
-  outline: 2px solid var(--cta);
-  outline-offset: 2px;
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: 1200px;
+    margin-inline: auto;
+    padding-inline: 24px;
+  }
+  .title {
+    font-size: clamp(2rem, 1.35rem + 2.6vw, 3.25rem);
+    line-height: 1.06;
+    letter-spacing: -0.02em;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding-inline: 20px;
+    border-radius: 10px;
+    font-weight: 500;
+    transition:
+      background-color 150ms var(--ease-out),
+      color 150ms var(--ease-out),
+      transform 150ms var(--ease-out);
+  }
+  .btn:active {
+    transform: scale(0.98);
+  }
+  .btn-primary {
+    background: var(--field);
+    color: #fff;
+  }
+  .btn-primary:hover {
+    background: color-mix(in srgb, var(--field) 86%, #000);
+  }
+  .on-field {
+    --focus: #fff;
+    color: #fff;
+  }
+  .btn-paper {
+    background: #fff;
+    color: #13235c;
+  }
+  .btn-paper:hover {
+    background: #dfe9ff;
+  }
+  .btn-line {
+    border: 1px solid rgb(255 255 255 / 0.4);
+  }
+  .btn-line:hover {
+    background: rgb(255 255 255 / 0.12);
+  }
+  .mark {
+    background: var(--marker);
+    color: #111a36;
+    border-radius: 4px;
+    padding: 0 4px;
+  }
 }
 
-/* Scrollbar halus untuk carousel */
-.overflow-x-auto {
-  scrollbar-width: thin;
-  scrollbar-color: var(--muted-foreground) transparent;
+/* Satu kemunculan saat halaman dibuka. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
 }
-.overflow-x-auto::-webkit-scrollbar {
-  height: 6px;
+.rise {
+  animation: rise 480ms var(--ease-out) backwards;
 }
-.overflow-x-auto::-webkit-scrollbar-track {
-  background: transparent;
-}
-.overflow-x-auto::-webkit-scrollbar-thumb {
-  background: var(--muted-foreground);
-  border-radius: 3px;
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0ms !important;
+  }
 }

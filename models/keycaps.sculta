@@ -1,0 +1,28 @@
+# Three keycaps on a low base. Z-up, front = -Y.
+BZ = -0.27
+KZ = -0.12
+KH = 0.40
+DD = 0.03
+def rr(w,dp,r,o) = rect2d(w-2*o, dp-2*o, r=max(r-o,0.012), segs=7)
+base = loft([(BZ+0.05*(1-cos(pi/2*i/6)), rr(2.08,0.80,0.18,0.05*(1-sin(pi/2*i/6)))) for i in range(7)] + [(KZ-0.06*(1-sin(pi/2*i/6)), rr(2.08,0.80,0.18,0.06*(1-cos(pi/2*i/6)))) for i in range(7)])
+  | mat("navy", color=(0.075,0.137,0.361), roughness=0.65) | smooth(60)
+# body: skirt round-over, tapered wall, soft rim; then a shallow dish is cut in the top
+def body(w) = loft([(0.02*(1-cos(pi/2*i/3)), rr(w,0.58,0.09,0.02*(1-sin(pi/2*i/3)))) for i in range(4)]
+  + [(0.02+(KH-0.075)*u, rr(w,0.58,0.09+0.04*u,0.052*pow(u,1.2))) for u in [0.25,0.5,0.75,1.0]]
+  + [(KH-0.055*(1-sin(pi/2*i/6)), rr(w,0.58,0.13,0.052+0.05*(1-cos(pi/2*i/6)))) for i in range(1,7)])
+def dish(w) = loft([(KH-DD*(1-k*k), rect2d((w-0.215)*k, 0.365*k, r=0.075*k, segs=7)) for k in [0.15,0.3,0.45,0.6,0.75,0.9,1.0,1.03]])
+def key(w) = body(w) | cut(dish(w))
+# legends: rounded pen strokes laid on the dish surface (u,v in cap-heights)
+LH = 0.185
+LR = 0.0185
+def dz(x,y,w) = KZ + KH - DD*(1-pow(min(max(abs(x)/((w-0.215)/2), abs(y)/0.1825),1),2)) + 0.002
+def st(uv,x0,w) = sweep(circle2d(LR,segs=10), [(x0+u*LH, v*LH, dz(u*LH,v*LH,w)) for (u,v) in uv], cap="round")
+def ln(a,b,c,d,x0,w) = st([(a+(c-a)*i/6, b+(d-b)*i/6) for i in range(7)],x0,w)
+def ltr_t(u,x0,w) = st([(u,0.34),(u,0.2),(u,0.05),(u,-0.1),(u,-0.24),(u+0.015,-0.33),(u+0.06,-0.41),(u+0.13,-0.45),(u+0.2,-0.46)],x0,w) | add(ln(u-0.16,0.13,u+0.2,0.13,x0,w))
+def ltr_l(u,x0,w) = ln(u,0.46,u,-0.46,x0,w)
+key_ctrl_cap = key(0.76) | move(-0.6,0,KZ) | mat("paper", color=(0.969,0.976,1.0), roughness=0.65) | smooth(50) | group("key_ctrl", pivot=(-0.6,0,KZ))
+key_ctrl_legend = st([(-0.62+0.35*cos(pi*(0.26+1.48*i/18)), 0.46*sin(pi*(0.26+1.48*i/18))) for i in range(19)],-0.6,0.76) | add(ltr_t(0.02,-0.6,0.76)) | add(ln(0.5,0.15,0.5,-0.46,-0.6,0.76)) | add(st([(0.5,-0.08),(0.52,0.02),(0.57,0.1),(0.64,0.145),(0.74,0.155)],-0.6,0.76)) | add(ltr_l(0.98,-0.6,0.76)) | mat("navy", color=(0.075,0.137,0.361), roughness=0.65) | smooth(60) | group("key_ctrl", pivot=(-0.6,0,KZ))
+key_alt_cap = key(0.56) | move(0.09,0,KZ) | mat("paper", color=(0.969,0.976,1.0), roughness=0.65) | smooth(50) | group("key_alt", pivot=(0.09,0,KZ))
+key_alt_legend = ln(-0.78,-0.46,-0.42,0.46,0.09,0.56) | add(ln(-0.42,0.46,-0.06,-0.46,0.09,0.56)) | add(ln(-0.65,-0.15,-0.19,-0.15,0.09,0.56)) | add(ltr_l(0.2,0.09,0.56)) | add(ltr_t(0.62,0.09,0.56)) | mat("navy", color=(0.075,0.137,0.361), roughness=0.65) | smooth(60) | group("key_alt", pivot=(0.09,0,KZ))
+key_n_cap = key(0.56) | move(0.68,0,KZ) | mat("yellow", color=(1.0,0.847,0.302), roughness=0.65) | smooth(50) | group("key_n", pivot=(0.68,0,KZ))
+key_n_legend = ln(-0.32,-0.46,-0.32,0.46,0.68,0.56) | add(ln(-0.32,0.46,0.32,-0.46,0.68,0.56)) | add(ln(0.32,-0.46,0.32,0.46,0.68,0.56)) | mat("navy", color=(0.075,0.137,0.361), roughness=0.65) | smooth(60) | group("key_n", pivot=(0.68,0,KZ))

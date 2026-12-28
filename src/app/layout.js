@@ -1,27 +1,20 @@
-import { Geist, Geist_Mono } from "next/font/google";
+import { Familjen_Grotesk, Figtree } from "next/font/google";
 import "./globals.css";
 import ThemeWrapper from "../components/ThemeWrapper";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+const familjen = Familjen_Grotesk({ variable: "--font-familjen", subsets: ["latin"] });
+const figtree = Figtree({ variable: "--font-figtree", subsets: ["latin"] });
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://raiho.app";
 
 export const metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Raiho — Aplikasi Catatan, Board Kanban & AI dalam Satu Tempat",
+    default: "Raiho: aplikasi catatan dengan board Kanban dan AI untuk Windows",
     template: "%s | Raiho",
   },
   description:
-    "Raiho: aplikasi catatan Indonesia yang menggabungkan notes, board Kanban, dan AI. Catat, atur task, perbaiki tulisan dengan AI — gratis untuk mode lokal. Unduh Windows atau pakai di ponsel dan browser.",
+      "Aplikasi catatan Windows yang ringan: catatan, board Kanban, vault terenkripsi, dan chat AI dalam satu tempat. Ditulis dengan Rust, file tersimpan di foldermu sendiri.",
   keywords: [
     "aplikasi catatan",
     "aplikasi catatan Indonesia",
@@ -29,14 +22,12 @@ export const metadata = {
     "kanban board",
     "board kanban",
     "AI writing",
-    "perbaiki tulisan dengan AI",
     "aplikasi note dan task",
-    "kolaborasi catatan",
-    "sinkron note",
     "flying note",
     "todolist dari AI",
     "catatan lokal",
-    "catatan di browser",
+    "aplikasi catatan Rust",
+    "aplikasi catatan ringan",
   ],
   authors: [{ name: "Muhammad Daffa Raihan", url: "https://daffaraihan.vercel.app" }],
   creator: "Muhammad Daffa Raihan",
@@ -51,9 +42,9 @@ export const metadata = {
     locale: "id_ID",
     url: siteUrl,
     siteName: "Raiho",
-    title: "Raiho — Aplikasi Catatan, Board Kanban & AI dalam Satu Tempat",
+    title: "Raiho: catatan yang langsung jadi daftar kerja",
     description:
-      "Catat, atur task di Kanban, dan poles tulisan dengan AI. Satu aplikasi untuk notes, board, dan AI — gratis mode lokal. Unduh Windows atau pakai di ponsel dan browser.",
+      "Aplikasi catatan Windows yang ringan: catatan, board Kanban, vault terenkripsi, dan chat AI dalam satu tempat. Ditulis dengan Rust, file tersimpan di foldermu sendiri.",
     images: [
       {
         url: "/Logo.png",
@@ -65,9 +56,9 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Raiho — Aplikasi Catatan, Board Kanban & AI",
+    title: "Raiho: catatan yang langsung jadi daftar kerja",
     description:
-      "Satu aplikasi untuk notes, board Kanban, dan AI. Gratis untuk mode lokal. Unduh atau coba di browser.",
+      "Aplikasi catatan Windows yang ringan: catatan, board Kanban, vault terenkripsi, dan chat AI dalam satu tempat. Ditulis dengan Rust, file tersimpan di foldermu sendiri.",
     images: ["/Logo.png"],
   },
   alternates: {
@@ -87,13 +78,13 @@ export const metadata = {
 export default function RootLayout({ children }) {
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "WebApplication",
+    "@type": "SoftwareApplication",
     name: "Raiho",
     description:
-      "Raiho adalah aplikasi catatan yang menggabungkan notes, board Kanban, dan AI dalam satu tempat. Catat, atur task, dan poles tulisan — gratis untuk mode lokal atau online untuk tim.",
+      "Aplikasi catatan Windows yang ringan: catatan, board Kanban, vault terenkripsi, dan chat AI dalam satu tempat. Ditulis dengan Rust, file tersimpan di foldermu sendiri.",
     url: siteUrl,
     applicationCategory: "ProductivityApplication",
-    operatingSystem: "Windows, Web",
+    operatingSystem: "Windows",
     offers: {
       "@type": "Offer",
       price: "0",
@@ -109,7 +100,7 @@ export default function RootLayout({ children }) {
   };
 
   return (
-    <html lang="id" suppressHydrationWarning>
+    <html lang="id" className={`${familjen.variable} ${figtree.variable}`} suppressHydrationWarning>
       <head>
         <script
           dangerouslySetInnerHTML={{
@@ -122,7 +113,7 @@ export default function RootLayout({ children }) {
         />
       </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} font-sans antialiased`}
+        className="antialiased"
       >
         <ThemeWrapper>{children}</ThemeWrapper>
       </body>

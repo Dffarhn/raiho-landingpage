@@ -1,51 +1,28 @@
-"use client";
-
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+
+const LINKS = [
+  ["/", "Beranda"],
+  ["/tentang", "Tentang"],
+  ["/privasi", "Privasi"],
+  ["/kontak", "Kontak"],
+];
 
 export default function Footer() {
-  const pathname = usePathname();
-  const isHome = pathname === "/";
-
   return (
-    <footer className="border-t border-border px-4 py-12 sm:px-6 lg:px-8">
-      <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-6 sm:flex-row">
-        <p className="text-sm text-muted-foreground">
-          © {new Date().getFullYear()} Raiho · Dibuat oleh{" "}
-          <a
-            href="https://daffaraihan.vercel.app"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cta rounded"
-          >
+    <footer className="border-t border-line">
+      <div className="wrap flex flex-col justify-between gap-4 py-8 text-[15px] text-secondary sm:flex-row sm:items-center">
+        <p>
+          © {new Date().getFullYear()} Raiho, dibuat oleh{" "}
+          <a href="https://daffaraihan.vercel.app" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-text">
             Muhammad Daffa Raihan
           </a>
         </p>
-        <nav className="flex flex-wrap justify-center gap-6" aria-label="Footer">
-          <Link
-            href="/tentang"
-            className="text-sm text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cta"
-          >
-            Tentang
-          </Link>
-          <Link
-            href="/privasi"
-            className="text-sm text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cta"
-          >
-            Privasi
-          </Link>
-          <Link
-            href={isHome ? "/#kontak" : "/kontak"}
-            className="text-sm text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cta"
-          >
-            Kontak
-          </Link>
-          <Link
-            href="/"
-            className="text-sm text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cta"
-          >
-            Beranda
-          </Link>
+        <nav aria-label="Kaki halaman" className="-mx-3 flex flex-wrap">
+          {LINKS.map(([href, label]) => (
+            <Link key={href} href={href} className="rounded-md px-3 py-2 hover:text-text">
+              {label}
+            </Link>
+          ))}
         </nav>
       </div>
     </footer>
